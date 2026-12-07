@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Список гостей · Юбилей Тани 45 лет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-wrapper admin-wrapper">
+    <header class="hero" style="padding-bottom: 18px;">
+      <div class="date-pill">Кабинет именинницы</div>
+      <h1 class="hero-title" style="font-size: clamp(2.2rem, 7vw, 3.2rem);">
+        Гости на юбилее
+        <span>Тане — 45 лет · 23.01.2027</span>
+      </h1>
+    </header>
+
+    <!-- PIN LOCK SCREEN -->
+    <section class="card" id="pin-screen" style="max-width: 440px; margin: 0 auto;">
+      <div class="card-header">
+        <span class="card-eyebrow">Доступ</span>
+        <h2 class="card-title">Введите код для входа</h2>
+      </div>
+      <form id="pin-form">
+        <div class="form-group">
+          <input
+            type="password"
+            inputmode="numeric"
+            id="pin-input"
+            class="input-field"
+            placeholder="••••"
+            style="text-align: center; font-size: 1.5rem; letter-spacing: 0.35em;"
+            required
+          />
+        </div>
+        <label style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--text-muted); font-size: 0.9rem; cursor: pointer;">
+          <input type="checkbox" id="remember-pin" checked style="width: 18px; height: 18px; accent-color: var(--gold-primary);" />
+          <span>Запомнить на этом телефоне</span>
+        </label>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Открыть список гостей</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="hidden">
+      <div class="status-banner">
+        <div>
+          <div id="connection-status">
+            <span class="live-dot"></span>
+            <span>Подключение...</span>
+          </div>
+          <div id="voting-deadline-status" style="margin-top: 4px; color: var(--gold-light); font-size: 0.82rem;"></div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="index.html" class="btn btn-glass btn-sm">← На приглашение</a>
+          <button type="button" class="btn btn-glass btn-sm" id="refresh-btn">🔄 Обновить</button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-grid">
+        <div class="stat-card highlight">
+          <div class="stat-value" id="stat-total-people">0</div>
+          <div class="stat-name">Всего человек придут</div>
+        </div>
+        <div class="stat-card yes">
+          <div class="stat-value" id="stat-yes-forms">0</div>
+          <div class="stat-name">Придут (анкет)</div>
+        </div>
+        <div class="stat-card no">
+          <div class="stat-value" id="stat-no-forms">0</div>
+          <div class="stat-name">Не смогут</div>
+        </div>
+      </div>
+
+      <div class="breakdown-strip" id="breakdown-text">
+        По составу: Один — 0 · Парами — 0 · С семьёй / детьми — 0
+      </div>
+
+      <!-- EXPORT ACTIONS -->
+      <div class="btn-row" style="margin-bottom: 22px;">
+        <button type="button" class="btn btn-gold" id="copy-list-btn">
+          📋 Скопировать список для банкета
+        </button>
+        <button type="button" class="btn btn-glass" id="export-csv-btn">
+          📥 Скачать таблицу (Excel / CSV)
+        </button>
+      </div>
+
+      <!-- LIST CARD -->
+      <section class="card">
+        <div class="toolbar">
+          <div class="filter-tabs" id="filter-tabs">
+            <button type="button" class="tab-btn active" data-filter="all">Все</button>
+            <button type="button" class="tab-btn" data-filter="yes">Придут</button>
+            <button type="button" class="tab-btn" data-filter="no">Не смогут</button>
+          </div>
+          <input
+            type="search"
+            id="search-input"
+            class="input-field"
+            placeholder="Поиск по имени..."
+            style="padding: 10px 14px; font-size: 0.9rem; flex: 1 1 200px;"
+          />
+        </div>
+
+        <div class="guest-list" id="guest-list">
+          <div class="empty-state">Загружаем ответы гостей...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
